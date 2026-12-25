@@ -1,0 +1,15 @@
+services:
+  api:
+    build: ./backend
+    ports: ["8000:8000"]
+    environment:
+      SECRET_KEY: "local-development-only-change-this"
+      CORS_ORIGINS: "http://localhost:5173"
+      COOKIE_SECURE: "false"
+      COOKIE_SAMESITE: "lax"
+      DATABASE_URL: "sqlite:////data/careerpath.db"
+    volumes:
+      - careerpath-data:/data
+  # For local development, run the Vite frontend with `cd frontend && npm install && npm run dev`.
+volumes:
+  careerpath-data:
